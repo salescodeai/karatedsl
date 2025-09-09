@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EndpointRequestDto",
+  "description": "Schema for creating or updating an Endpoint",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the endpoint.",
+      "maxLength": 255
+    },
+    "method": {
+      "type": "string",
+      "description": "The HTTP method (e.g., GET, POST, PUT, DELETE).",
+      "maxLength": 10
+    },
+    "path": {
+      "type": "string",
+      "description": "The URL path for the endpoint, relative to the service's base URL.",
+      "maxLength": 2048
+    },
+    "serviceId": {
+      "type": "string",
+      "description": "The UUID of the parent service.",
+      "format": "uuid"
+    },
+    "defaultHeaders": {
+      "type": "object",
+      "description": "Default headers for this endpoint, which can be overridden by a TestCase.",
+      "additionalProperties": { "type": "string" }
+    },
+    "defaultQueryParameters": {
+      "type": "object",
+      "description": "Default query parameters for this endpoint.",
+      "additionalProperties": { "type": "string" }
+    },
+    "defaultBodySchema": {
+      "type": "object",
+      "description": "A JSON schema that describes the expected request body for this endpoint."
+    }
+  },
+  "required": ["name", "method", "path", "serviceId"]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ServiceRequestDto",
+  "description": "Schema for creating or updating a Service",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The unique name of the service.",
+      "maxLength": 255
+    },
+    "baseUrl": {
+      "type": "string",
+      "description": "The base URL for all endpoints in this service.",
+      "maxLength": 2048,
+      "format": "uri"
+    },
+    "headers": {
+      "type": "object",
+      "description": "A map of default HTTP headers to be sent with every request for this service.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "authentication": {
+      "type": "object",
+      "description": "A flexible object to store authentication details (e.g., bearer token, API key).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["bearer", "api_key", "basic"]
+        },
+        "token": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": ["name", "baseUrl"]
+}

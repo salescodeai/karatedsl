@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TestCaseRequestDto",
+  "description": "Schema for creating or updating a TestCase",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the test case.",
+      "maxLength": 255
+    },
+    "endpointId": {
+      "type": "string",
+      "description": "The UUID of the parent endpoint that this test case targets.",
+      "format": "uuid"
+    },
+    "requestHeaders": {
+      "type": "object",
+      "description": "Specific headers for this test case, which override endpoint and service defaults.",
+      "additionalProperties": { "type": "string" }
+    },
+    "requestQueryParameters": {
+      "type": "object",
+      "description": "Specific query parameters for this test case.",
+      "additionalProperties": { "type": "string" }
+    },
+    "requestBody": {
+      "type": "object",
+      "description": "The JSON request body for this test case."
+    },
+    "assertions": {
+      "type": "object",
+      "description": "A map of assertions to validate the response. The key is a JSONPath expression (or 'status') and the value is the expected result.",
+      "properties": {
+        "status": { "type": "integer" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": ["name", "endpointId", "assertions"]
+}

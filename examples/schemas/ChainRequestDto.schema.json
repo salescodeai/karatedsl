@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ChainRequestDto",
+  "description": "Schema for creating or updating a Chain",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the chain.",
+      "maxLength": 255
+    },
+    "description": {
+      "type": "string",
+      "description": "A description of what the chain does.",
+      "maxLength": 1024
+    },
+    "steps": {
+      "type": "array",
+      "description": "An ordered list of steps to execute in the chain.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "testCaseId": {
+            "type": "string",
+            "description": "The UUID of the TestCase to execute in this step.",
+            "format": "uuid"
+          },
+          "stepOrder": {
+            "type": "integer",
+            "description": "The order of execution for this step (e.g., 1, 2, 3...)."
+          },
+          "dataMap": {
+            "type": "object",
+            "description": "A map defining variables to extract from this step's response for use in subsequent steps. The key is the variable name, and the value is the JSONPath to the data in the response body.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["testCaseId", "stepOrder"]
+      }
+    }
+  },
+  "required": ["name", "steps"]
+}
